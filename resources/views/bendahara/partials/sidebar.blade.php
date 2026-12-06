@@ -2,7 +2,7 @@
     <div>
         <div class="brand">
             <div class="logo">
-                <img src="{{ asset('images/logo.png') }}" alt="" onerror="this.remove()">
+                <img src="{{ asset('images/Logo_Smodce.png') }}" alt="" onerror="this.remove()">
                 <iconify-icon class="logo-fb" icon="mdi:music-note"></iconify-icon>
             </div>
             <span class="txt">SMODCE</span>

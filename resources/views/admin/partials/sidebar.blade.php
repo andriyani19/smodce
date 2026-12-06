@@ -1,7 +1,7 @@
 <aside class="sidebar" id="sidebar">
     <div class="side-top">
         <div class="brand">
-            <img src="{{ asset('images/logo.png') }}" alt="" onerror="this.style.display='none'">
+            <img src="{{ asset('images/Logo_Smodce.png') }}" alt="" onerror="this.style.display='none'">
             <span class="txt">SMODCE</span>
         </div>
 

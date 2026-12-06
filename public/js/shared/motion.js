@@ -2,6 +2,15 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+    /* ============ BUNGKUS TABEL (agar hanya tabel yang geser) ============ */
+  $$('.table').forEach(t => {
+    if (t.parentElement.classList.contains('table-scroll')) return;
+    const w = document.createElement('div');
+    w.className = 'table-scroll';
+    t.parentNode.insertBefore(w, t);
+    w.appendChild(t);
+  });
+
   /* ============ RIPPLE TOMBOL ============ */
   if (!reduce) {
     document.addEventListener('click', e => {
@@ -16,6 +25,16 @@
       s.style.top  = (e.clientY - r.top - size / 2) + 'px';
       b.appendChild(s);
       setTimeout(() => s.remove(), 500);
+    });
+  }
+
+  /* ============ TOMBOL LINK (gembok & Batal): tunggu animasi dulu baru pindah halaman ============ */
+  if (!reduce) {
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a.menu-btn[href], a.btn-outline[href]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || a.target === '_blank') return;
+      e.preventDefault();
+      setTimeout(() => { window.location.href = a.href; }, 350);
     });
   }
 

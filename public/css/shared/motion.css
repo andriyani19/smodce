@@ -41,3 +41,83 @@
 
 .alert{transition:opacity .5s,max-height .5s,margin .5s,padding .5s;max-height:80px}
 .alert.hide{opacity:0;max-height:0;margin:0;padding:0;border-width:0;overflow:hidden}
+
+/* ===== Mobile: kotak statistik berjejer ===== */
+@media(max-width:760px){
+  .stats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+  .stat{padding:8px 8px;border-radius:10px;min-width:0}
+  .stat small{font-size:8.5px;letter-spacing:0;line-height:1.25;display:block}
+  .stat strong{font-size:14px;margin-top:4px;word-break:break-word}
+}
+
+/* ===== Mobile: hanya tabel yang bisa digeser ===== */
+.table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+@media(max-width:760px){
+  .panel-body{overflow-x:visible}
+  .table{min-width:480px}
+  .table th,.table td{padding:8px 6px}
+
+  /* absensi: tiap anggota jadi satu blok, tanpa geser */
+  .table:has(#a-tbody){min-width:0;display:block}
+  .table:has(#a-tbody) thead{display:none}
+  #a-tbody{display:block}
+  #a-tbody tr{display:block;padding:10px 0;border-bottom:1px solid #d8def0}
+  #a-tbody td{display:block;border:0;padding:3px 0}
+  #a-tbody .catatan{min-width:0;width:100%}
+}
+
+/* ===== Mobile: galeri dokumentasi, kolase 2 foto per baris ===== */
+@media(max-width:760px){
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px 10px;
+    overflow:visible;
+  }
+  .gitem{min-width:0;gap:5px}
+  .gthumb{aspect-ratio:4/3;border-radius:16px 16px 16px 36px}
+  .gitem:nth-child(even) .gthumb{border-radius:36px 16px 16px 16px}
+  .gthumb .play{font-size:30px}
+  .gitem figcaption{flex-direction:row;align-items:center;font-size:11px}
+  .gname{max-width:100%}
+  .mini{width:22px;height:22px;font-size:12px}
+}
+
+/* ===== Mobile: modal detail lebih ringkas ===== */
+@media(max-width:760px){
+  .modal{padding:16px;align-items:flex-start}
+  .modal > *{margin:auto}
+
+  /* modal umum (detail pengurus, transaksi, aktivitas, form) */
+  .modal-box{width:min(340px,100%)}
+  .modal-head{padding:8px 14px}
+  .modal-body{padding:12px 14px 14px}
+  #modal-lihat .row,#modal-transaksi .row,#modal-aktivitas .row{grid-template-columns:1fr 1fr;gap:8px}
+
+  /* detail kegiatan */
+  .kcard{width:min(340px,100%)}
+  .kcard-head{padding:8px 14px}
+  .kcard-body{padding:12px 14px 4px}
+  .kcard-photo{height:100px}
+  .kcard-body h3{font-size:17px;margin:8px 0 4px}
+  .kcard-desc{font-size:11px;max-height:80px;overflow-y:auto}
+  .kcard-foot{padding:8px 14px 12px}
+
+  /* kartu anggota: foto di kiri, data di kanan */
+  .idcard{width:min(340px,100%)}
+  .idcard-head{padding:7px 14px}
+  .idcard-body{grid-template-columns:84px 1fr;justify-items:stretch;gap:12px;padding:12px 14px 8px}
+  .idcard-photo{width:84px;height:108px}
+  .idcard-info h3{font-size:17px}
+  .idcard-info small{font-size:8px;margin-top:5px}
+  .idcard-info p{font-size:11px}
+  .idcard-emoji{position:absolute;right:14px;bottom:6px;margin:0;width:34px;height:34px;font-size:17px}
+  .idcard-foot{padding:0 14px 12px}
+  .barcode-svg{width:100px;height:24px}
+}
+
+/* ===== Mobile: galeri dokumentasi sekretaris, kolom sama lebar ===== */
+@media(max-width:760px){
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

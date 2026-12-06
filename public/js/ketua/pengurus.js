@@ -16,12 +16,24 @@
     $('[name="_id"]', form).value = d.id;
     $('#e-nama').textContent = d.nama;
     $('[name="email"]', form).value = d.email;
-    $('[name="reset_password"]', form).checked = false;
 
     const role = $('#e-role');
     role.value = d.role;
     role.disabled = d.self === '1';
     $('#e-self').hidden = d.self !== '1';
+
+    /* checkbox reset password: kosongkan tiap dibuka, sembunyikan untuk akun sendiri */
+    const reset = $('#e-reset');
+    if (reset) reset.checked = false;
+    const resetWrap = $('#e-reset-wrap');
+    if (resetWrap) resetWrap.hidden = d.self === '1';
+    const resetLabel = $('#e-reset-label');
+    if (resetLabel) {
+      resetLabel.textContent = d.punyaAnggota === '1'
+        ? 'Reset password ke tanggal lahir (diminta ganti saat login berikutnya)'
+        : 'Reset password (dibuatkan password sementara baru, diminta ganti saat login berikutnya)';
+    }
+
     open(ubah);
   };
 

@@ -23,6 +23,12 @@
                 <iconify-icon icon="mdi:calendar-blank-outline"></iconify-icon>
                 <span>{{ now()->translatedFormat('l, d F Y') }}</span>
             </div>
+
+            {{-- BARU --}}
+            <a href="{{ route('password.ganti') }}" class="menu-btn" title="Ganti Password" aria-label="Ganti Password"
+            style="margin-left:auto;text-decoration:none">
+                <iconify-icon icon="mdi:lock-reset"></iconify-icon>
+            </a>
         </div>
         <p class="crumb">Sekretaris</p>
 

@@ -16,11 +16,11 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->prefix('admin')->name('admin.')
                 ->group(base_path('routes/admin.php'));
 
-            Route::middleware(['web', 'auth', 'role:sekretaris'])
+            Route::middleware(['web', 'auth', 'role:sekretaris,sekretaris_2'])
                 ->prefix('sekretaris')->name('sekretaris.')
                 ->group(base_path('routes/sekretaris.php'));
 
-            Route::middleware(['web', 'auth', 'role:bendahara'])
+            Route::middleware(['web', 'auth', 'role:bendahara,bendahara_2'])
                 ->prefix('bendahara')->name('bendahara.')
                 ->group(base_path('routes/bendahara.php'));
 
@@ -31,7 +31,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->trustProxies(at: '*');
-        
+
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);

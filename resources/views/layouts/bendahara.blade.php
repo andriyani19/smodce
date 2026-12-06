@@ -19,6 +19,12 @@
             <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka/tutup sidebar">
                 <iconify-icon icon="mdi:menu"></iconify-icon>
             </button>
+        
+            {{-- BARU --}}
+            <a href="{{ route('password.ganti') }}" class="menu-btn" title="Ganti Password" aria-label="Ganti Password"
+            style="margin-left:auto;text-decoration:none">
+                <iconify-icon icon="mdi:lock-reset"></iconify-icon>
+            </a>
         </div>
         <p class="crumb">Bendahara</p>
 

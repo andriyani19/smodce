@@ -17,10 +17,10 @@
         </div>
         <div class="hero-art" id="heroArt">
             <div class="shape shape-blue" data-shape="blue">
-                <img src="{{ asset('images/dance2.jpg') }}" alt="dance2">
+                <img src="{{ asset('images/foto_ramean1.jpg') }}" alt="dance2">
             </div>
             <div class="shape shape-pink front" data-shape="pink">
-                <img src="{{ asset('images/dance1.jpg') }}" alt="dance1">
+                <img src="{{ asset('images/foto_ramean2.jpg') }}" alt="dance1">
             </div>
         </div>
     </div>
@@ -370,25 +370,6 @@
 
     if (reduce) return;
 
-    /* 4. Konfeti saat klik tombol hero */
-    const colors = ['#f4a0be', '#c2d6f5', '#4a7abf', '#2b3a67', '#f9c6d6', '#fff3c4'];
-    document.querySelectorAll('.hero-btn .btn').forEach(btn =>
-        btn.addEventListener('click', () => {
-            const r = btn.getBoundingClientRect();
-            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-            for (let i = 0; i < 32; i++) {
-                const c = document.createElement('span');
-                c.className = 'confetti';
-                c.style.left = cx + 'px'; c.style.top = cy + 'px';
-                c.style.background = colors[i % colors.length];
-                document.body.appendChild(c);
-                const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 110;
-                c.animate([
-                    { transform: 'translate(0,0) rotate(0)', opacity: 1 },
-                    { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 60}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
-                ], { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => c.remove();
-            }
-        }));
 })();
 </script>
 

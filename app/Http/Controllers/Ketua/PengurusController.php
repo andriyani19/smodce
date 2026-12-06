@@ -5,13 +5,12 @@ namespace App\Http\Controllers\Ketua;
 use App\Http\Controllers\Controller;
 use App\Models\Anggota;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class PengurusController extends Controller
 {
-    private const ROLES = ['ketua', 'wakil_ketua', 'sekretaris', 'bendahara'];
-
     public function index()
     {
         $penguruses = User::pengurus()->get();
@@ -28,6 +27,7 @@ class PengurusController extends Controller
 
     public function store(Request $request)
     {
+        // Tidak ada input password: password awal otomatis = tanggal lahir anggota (ddmmyyyy)
         $data = $request->validate([
             'anggota_id' => ['required', 'exists:anggotas,id', 'unique:users,anggota_id'],
             'role'       => ['required', Rule::in(array_keys($this->roleOptions()))],
@@ -37,11 +37,18 @@ class PengurusController extends Controller
             'role.in'           => 'Jabatan tidak valid untuk akun Anda.',
         ]);
 
-        if ($data['role'] === 'ketua' && User::where('role', 'ketua')->exists()) {
-            return back()->withInput()->withErrors(['role' => 'Ketua sudah ada. Ubah jabatan ketua lama lebih dulu.']);
+        if ($error = $this->jabatanTerisi($data['role'])) {
+            return back()->withInput()->withErrors(['role' => $error]);
         }
 
         $anggota = Anggota::findOrFail($data['anggota_id']);
+
+        // ganti 'tanggal_lahir' jika nama kolom di tabel anggotas berbeda
+        if (! $anggota->tanggal_lahir) {
+            return back()->withInput()->withErrors([
+                'anggota_id' => 'Anggota ini belum punya tanggal lahir. Lengkapi dulu di Data Anggota.',
+            ]);
+        }
 
         User::create([
             'name'                 => $anggota->nama_lengkap,
@@ -49,11 +56,11 @@ class PengurusController extends Controller
             'role'                 => $data['role'],
             'foto'                 => $anggota->foto,
             'anggota_id'           => $anggota->id,
-            'password'             => $anggota->tanggal_lahir->format('dmY'),
+            'password'             => Carbon::parse($anggota->tanggal_lahir)->format('dmY'),
             'must_change_password' => true,
         ]);
 
-        return back()->with('success', 'Pengurus ' . $anggota->nama_lengkap . ' ditambahkan. Password awal: tanggal lahir (ddmmyyyy).');
+        return back()->with('success', 'Pengurus ' . $anggota->nama_lengkap . ' ditambahkan. Password awalnya tanggal lahir (ddmmyyyy), akan diminta diganti saat login pertama.');
     }
 
     public function update(Request $request, User $pengurus)
@@ -61,29 +68,19 @@ class PengurusController extends Controller
         $this->authorizeTarget($pengurus);
         $isSelf = $pengurus->id === auth()->id();
 
+        // Ketua/wakil hanya mengubah jabatan dan email. Password tidak disentuh di sini.
         $data = $request->validate([
-            'role'           => [$isSelf ? 'nullable' : 'required', Rule::in(array_keys($this->roleOptions()))],
-            'email'          => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($pengurus->id)],
-            'reset_password' => ['nullable', 'boolean'],
+            'role'  => [$isSelf ? 'nullable' : 'required', Rule::in(array_keys($this->roleOptions()))],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($pengurus->id)],
         ]);
 
         $role = $isSelf ? $pengurus->role : $data['role'];
 
-        if ($role === 'ketua' && User::where('role', 'ketua')->where('id', '!=', $pengurus->id)->exists()) {
-            return back()->withInput()->withErrors(['role' => 'Ketua sudah ada.']);
+        if ($error = $this->jabatanTerisi($role, $pengurus->id)) {
+            return back()->withInput()->withErrors(['role' => $error]);
         }
 
-        $update = ['email' => $data['email'], 'role' => $role];
-
-        if ($request->boolean('reset_password')) {
-            if (! $pengurus->anggota) {
-                return back()->withInput()->withErrors(['reset_password' => 'Akun ini tidak terhubung ke data anggota, password tidak bisa direset otomatis.']);
-            }
-            $update['password'] = $pengurus->anggota->tanggal_lahir->format('dmY');
-            $update['must_change_password'] = true;
-        }
-
-        $pengurus->update($update);
+        $pengurus->update(['email' => $data['email'], 'role' => $role]);
 
         return back()->with('success', 'Data pengurus berhasil diperbarui.');
     }
@@ -112,10 +109,22 @@ class PengurusController extends Controller
         return $roles;
     }
 
-        private function authorizeTarget(User $target): void
+    /** Satu jabatan hanya boleh dipegang satu orang. Mengembalikan pesan error atau null. */
+    private function jabatanTerisi(string $role, ?int $exceptUserId = null): ?string
+    {
+        $pemegang = User::where('role', $role)
+            ->when($exceptUserId, fn ($q) => $q->where('id', '!=', $exceptUserId))
+            ->first();
+
+        return $pemegang
+            ? User::ROLE_LABELS[$role] . ' sudah dipegang oleh ' . $pemegang->name . '. Ubah jabatan orang tersebut lebih dulu.'
+            : null;
+    }
+
+    private function authorizeTarget(User $target): void
     {
         abort_unless(
-            in_array($target->role, self::ROLES, true),
+            array_key_exists($target->role, User::ROLE_LABELS),
             403,
             'authorizeTarget: role akun tidak dikenali: "' . $target->role . '".'
         );

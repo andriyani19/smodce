@@ -11,18 +11,22 @@ class User extends Authenticatable
     use Notifiable;
 
     public const ROLE_LABELS = [
-        'ketua'       => 'Ketua',
-        'wakil_ketua' => 'Wakil Ketua',
-        'sekretaris'  => 'Sekretaris',
-        'bendahara'   => 'Bendahara',
+        'ketua'        => 'Ketua',
+        'wakil_ketua'  => 'Wakil Ketua',
+        'sekretaris'   => 'Sekretaris',
+        'sekretaris_2' => 'Sekretaris 2',
+        'bendahara'    => 'Bendahara',
+        'bendahara_2'  => 'Bendahara 2',
     ];
 
-        public const DASHBOARD_ROUTES = [
-        'admin'       => 'admin.dashboard',
-        'sekretaris'  => 'sekretaris.dashboard',
-        'bendahara'   => 'bendahara.dashboard',
-        'ketua'       => 'ketua.dashboard',
-        'wakil_ketua' => 'ketua.dashboard',
+    public const DASHBOARD_ROUTES = [
+        'admin'        => 'admin.dashboard',
+        'sekretaris'   => 'sekretaris.dashboard',
+        'sekretaris_2' => 'sekretaris.dashboard',
+        'bendahara'    => 'bendahara.dashboard',
+        'bendahara_2'  => 'bendahara.dashboard',
+        'ketua'        => 'ketua.dashboard',
+        'wakil_ketua'  => 'ketua.dashboard',
     ];
 
     public function dashboardUrl(): ?string
@@ -33,6 +37,8 @@ class User extends Authenticatable
     }
 
     protected $fillable = ['name', 'email', 'role', 'foto', 'anggota_id', 'password', 'must_change_password'];
+
+    protected $hidden = ['password', 'remember_token'];
 
     protected function casts(): array
     {
@@ -58,7 +64,7 @@ class User extends Authenticatable
     public function scopePengurus(Builder $query): Builder
     {
         return $query->where('role', '!=', 'admin')
-            ->orderByRaw("FIELD(role,'ketua','wakil_ketua','sekretaris','bendahara')")
+            ->orderByRaw("FIELD(role,'ketua','wakil_ketua','sekretaris','sekretaris_2','bendahara','bendahara_2')")
             ->orderBy('name');
     }
 }

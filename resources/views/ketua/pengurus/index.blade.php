@@ -40,6 +40,7 @@
                     data-status="{{ $p->must_change_password ? 'Belum ganti password' : 'Aktif' }}"
                     data-self="{{ $self ? 1 : 0 }}"
                     data-bisa="{{ $bisa ? 1 : 0 }}"
+                    data-punya-anggota="{{ $p->anggota_id ? 1 : 0 }}"
                     data-update-url="{{ route('ketua.pengurus.update', $p) }}">
                     <td>
                         <b>{{ $p->name }}</b>@if ($self) <small>(Anda)</small>@endif
@@ -184,11 +185,6 @@
                     <input type="email" name="email" required>
                 </div>
             </div>
-
-            <label class="check-line">
-                <input type="checkbox" name="reset_password" value="1">
-                <span>Reset password ke tanggal lahir (diminta ganti saat login berikutnya)</span>
-            </label>
 
             <div class="modal-actions">
                 <button type="button" class="btn-outline" data-close>Batal</button>

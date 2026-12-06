@@ -87,8 +87,10 @@ a{text-decoration:none;color:inherit}
 .badge{display:inline-block;padding:2px 12px;border-radius:999px;font-size:12px;font-weight:700;background:var(--pink)}
 .role-ketua{background:var(--pink-strong)}
 .role-wakil_ketua{background:var(--blue)}
-.role-sekretaris{background:#e9dcf7}
-.role-bendahara{background:#d9f0df}
+.role-sekretaris{background:#d7c3f0}
+.role-sekretaris_2{background:#e6d8f8}
+.role-bendahara{background:#bfe3cc}
+.role-bendahara_2{background:#dcf7e6}
 .empty{grid-column:1/-1;opacity:.7}
 
 /* Kegiatan */
@@ -233,9 +235,6 @@ body{overflow-x:hidden}
 .eq i:nth-child(7){animation-delay:-.7s}  .eq i:nth-child(8){animation-delay:-.4s;animation-duration:1s}
 .eq i:nth-child(9){animation-delay:-.9s}  .eq i:nth-child(10){animation-delay:-.15s;animation-duration:.75s}
 
-/* ===== Konfeti ===== */
-.confetti{position:fixed;width:9px;height:9px;pointer-events:none;z-index:120;border-radius:2px}
-
 /* ===== Hitungan naik ===== */
 .counter-band{padding:10px 0 50px}
 .counter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
@@ -300,4 +299,151 @@ body{overflow-x:hidden}
   }
   .navbar.open .nav-links{display:flex}
   .nav-links .btn-login{align-self:stretch;text-align:center}
+}
+
+/* ===== Mobile: navbar & kotak hitungan ===== */
+.nav-toggle{display:none}
+
+@media(max-width:760px){
+  .navbar .container{flex-wrap:nowrap}
+
+  .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;
+    width:42px;height:38px;padding:0 10px;border:0;border-radius:10px;
+    background:var(--blue-bg);cursor:pointer}
+  .nav-toggle span{display:block;height:2.5px;border-radius:2px;background:var(--navy);
+    transition:transform .25s,opacity .2s}
+  .nav-toggle.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .nav-toggle.open span:nth-child(2){opacity:0}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+  .nav-links{
+    display:none!important;
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:#fff;border-bottom:1px solid #e6e9f2;
+    box-shadow:0 12px 20px rgba(43,58,103,.1);padding:8px 4%;
+  }
+  .nav-links.open{display:flex!important}
+  .nav-links li{border-bottom:1px solid #f0f2f8}
+  .nav-links li:last-child{border-bottom:0;padding:10px 0 6px}
+  .nav-links a:not(.btn-login){display:block;padding:12px 4px}
+  .nav-links a:not(.btn-login)::after{display:none}
+  .btn-login{display:block;text-align:center}
+
+  /* 4 kotak hitungan berjejer ke samping */
+  .counter-band{padding:0 0 36px}
+  .counter-grid{grid-template-columns:repeat(4,1fr);gap:8px}
+  .count-card{padding:12px 4px;border-radius:12px}
+  .count-card strong{font-size:22px}
+  .count-card span{font-size:10px}
+}
+
+/* ===== Mobile: kegiatan & dokumentasi kolase 3 kolom ===== */
+@media(max-width:760px){
+  /* Kegiatan: 3 kartu sebaris */
+  .card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .kegiatan-card{border-radius:12px;min-width:0}
+  .kg-foto{height:84px}
+  .kg-foto.ph{font-size:9px}
+  .kg-body{padding:8px 8px 10px;gap:2px}
+  .kg-body .badge{font-size:8.5px;padding:1px 7px;margin-bottom:3px}
+  .kg-body strong{font-size:11px;line-height:1.25;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .kg-body small{font-size:9px}
+  .kg-body p{display:none}
+
+  /* Dokumentasi: 3 foto sebaris, ukuran sama */
+    /* Dokumentasi: kolase, 2 foto per baris */
+  .moment-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px 10px;
+    overflow:visible;
+  }
+  .moment-item{min-width:0}
+  .moment{height:auto;aspect-ratio:4/3;border-radius:16px 16px 16px 36px}
+  .moment-item:nth-child(even) .moment{border-radius:36px 16px 16px 16px}
+  .moment-item figcaption{margin-top:5px;font-size:11px;line-height:1.3;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* ===== Mobile: daftar pengurus digeser ke samping ===== */
+@media(max-width:760px){
+  .pengurus-grid{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    padding:4px 2px 14px;
+    scrollbar-width:none;
+  }
+  .pengurus-grid::-webkit-scrollbar{display:none}
+  .pengurus-card{
+    flex:0 0 44%;
+    scroll-snap-align:start;
+    padding:16px 8px;
+  }
+  .pengurus-grid .empty{flex:1 0 100%}
+}
+
+/* ===== Mobile: kartu anggota di halaman utama ===== */
+@media(max-width:760px){
+  /* panah tidak perlu di HP, kartu digeser dengan jari */
+  .car-btn{display:none}
+
+  .member-track{gap:12px;padding:4px 0 14px;scrollbar-width:none}
+  .member-track::-webkit-scrollbar{display:none}
+  .id-card{flex:0 0 100%;border-radius:16px}
+
+  .id-top{padding:7px 12px;font-size:11px}
+  .id-body{gap:12px;padding:12px}
+
+  .id-left{width:88px}
+  .id-foto{width:88px;height:112px}
+  .id-foto.ph{font-size:26px}
+  .barcode-svg{height:24px;margin-top:8px}
+  .id-kode{font-size:9px}
+
+  .id-stage{font-size:18px;margin-bottom:4px}
+  .id-right small{font-size:9px}
+  .id-right p{font-size:12px;margin-bottom:4px}
+  .id-row{gap:14px}
+  .id-quote{font-size:11px;margin:2px 0 4px}
+  .id-foot{gap:8px}
+  .id-emoji{width:30px;height:30px;font-size:15px;flex-shrink:0}
+
+  /* kartu yang diperbesar saat diklik */
+  .flip-front .id-body{padding:14px;gap:14px}
+  .flip-front .id-left{width:96px}
+  .flip-front .id-foto{width:96px;height:124px}
+  .flip-front .id-top{font-size:12px;padding:8px 14px}
+  .flip-front .id-stage{font-size:20px}
+  .flip-front .id-right small{font-size:9px}
+  .flip-front .id-right p{font-size:13px}
+  .flip-front .id-quote{font-size:12px}
+  .flip-front .id-emoji{width:34px;height:34px;font-size:17px}
+  .flip-front .barcode-svg{height:26px}
+
+  /* sisi belakang kartu */
+  .fb-main{padding:22px 20px;gap:8px}
+  .fb-qmark{font-size:46px}
+  .fb-quote{font-size:18px}
+  .fb-name{font-size:13px}
+  .fb-ig{font-size:13px;padding:6px 16px}
+  .card-hint{font-size:11px;padding:0 16px}
+}
+
+/* ===== Mobile: footer ===== */
+@media(max-width:760px){
+  .footer{padding:16px 0}
+  .footer-inner{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:2px;
+  }
+  .footer strong{font-size:13px}
+  .footer-inner div{font-size:11px;line-height:1.4}
+  .footer-inner > *:last-child{font-size:10px;opacity:.7;margin-top:4px}
 }
