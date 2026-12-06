@@ -26,7 +26,7 @@
                 <iconify-icon icon="mdi:lock-reset"></iconify-icon>
             </a>
         </div>
-        <p class="crumb">Ketua dan Wakil</p>
+        <p class="crumb">{{ auth()->user()->role_label }}</p>
 
         @if (session('success'))
             <div class="alert">{{ session('success') }}</div>

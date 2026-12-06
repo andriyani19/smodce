@@ -121,3 +121,10 @@
 @media(max-width:760px){
   .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* ===== Galeri dokumentasi: bentuk sudut kolase + ukuran lebih besar (khusus desktop) ===== */
+@media(min-width:761px){
+  .gallery{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .gthumb{border-radius:16px 16px 16px 36px}
+  .gitem:nth-child(even) .gthumb{border-radius:36px 16px 16px 16px}
+}
