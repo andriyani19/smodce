@@ -1,0 +1,43 @@
+/* ===== Animasi tombol ===== */
+.btn-pink,.btn-outline,.icon-btn,.mini,.logout,.menu-btn{
+  position:relative;overflow:hidden;
+  transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s,background .2s;
+}
+.btn-pink:hover,.btn-outline:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 6px 14px rgba(43,58,103,.2)}
+.icon-btn:hover,.mini:hover{transform:translateY(-2px) rotate(-6deg) scale(1.1)}
+.logout:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(43,58,103,.15)}
+.menu-btn:hover{transform:scale(1.08)}
+.btn-pink:active,.btn-outline:active,.icon-btn:active,.mini:active,.logout:active,.menu-btn:active{transform:scale(.93)}
+
+.menu a{position:relative;overflow:hidden;transition:background .2s,transform .2s}
+.menu a:hover{transform:translateX(4px)}
+.menu a.soon:hover{transform:none}
+
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.65);pointer-events:none;
+  transform:scale(0);animation:ripple .6s ease-out forwards}
+.menu a .ripple,.btn-outline .ripple,.icon-btn .ripple,.mini .ripple{background:rgba(74,122,191,.3)}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+
+/* ===== Kartu & tabel ===== */
+.stat{transition:transform .15s,box-shadow .15s}
+.stat:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(43,58,103,.12)}
+.table tbody tr{transition:background .2s}
+.table tbody tr:hover{background:#f3f6fc}
+
+/* ===== Modal membal ===== */
+@keyframes mdBg{from{opacity:0}}
+@keyframes mdIn{from{opacity:0;transform:translateY(24px) scale(.94)}}
+.modal.show{animation:mdBg .2s}
+.modal.show .modal-box,.modal.show .idcard,.modal.show .kcard,.modal.show .vbox{
+  animation:mdIn .35s cubic-bezier(.2,.9,.3,1.2)}
+
+/* ===== Status absensi ===== */
+@keyframes bump{50%{transform:scale(1.15)}}
+.st input:checked + span{animation:bump .3s}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+.alert{transition:opacity .5s,max-height .5s,margin .5s,padding .5s;max-height:80px}
+.alert.hide{opacity:0;max-height:0;margin:0;padding:0;border-width:0;overflow:hidden}

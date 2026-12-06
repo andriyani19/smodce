@@ -1,0 +1,78 @@
+.stat strong{font-size:20px}
+.money{font-weight:800;white-space:nowrap}
+.btn-sm{padding:4px 14px;font-size:11px}
+.lunas{padding:26px 0!important;font-size:13px}
+
+.modal-body input[type=number]{
+  width:100%;padding:9px 12px;border:1.5px solid var(--navy);border-radius:8px;
+  font:inherit;font-size:12px;background:#fff;color:var(--navy);
+}
+
+.kat-kas_anggota{background:var(--pink)}
+.kat-donasi{background:var(--blue)}
+.kat-hasil_tampil{background:#d9f0df}
+.kat-lainnya{background:#e9dcf7}
+.kat-event{background:var(--blue)}
+.kat-kegiatan{background:#d9f0df}
+
+.modal-body textarea{
+  width:100%;padding:9px 12px;border:1.5px solid var(--navy);border-radius:8px;
+  font:inherit;font-size:12px;background:#fff;color:var(--navy);resize:vertical;
+}
+
+/* ===== Kas anggota ===== */
+.kas-lunas{background:var(--blue)}
+.kas-belum{background:var(--pink)}
+.muted{opacity:.6}
+.kas-aksi{justify-content:flex-end}
+.btn-left{margin-right:auto}
+.row > .lbl{margin-top:6px}
+
+.info-box{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  background:var(--blue-bg);border:1.5px solid var(--navy);border-radius:8px;
+  padding:14px;font-size:16px;font-weight:800;
+}
+.modal-body input[readonly]{background:#f3f6fc}
+
+@media(max-width:760px){.info-box{grid-template-columns:1fr}}
+
+/* ===== Laporan ===== */
+.minus{color:#a12a2a}
+
+/* ================= Mobile: sidebar jadi laci ================= */
+@media(max-width:860px){
+  .sidebar{
+    position:fixed;left:0;top:0;bottom:0;z-index:60;
+    width:250px;padding:24px 18px;
+    transform:translateX(-100%);
+    transition:transform .25s;
+    overflow-y:auto;
+  }
+  body.sidebar-open .sidebar{transform:none;box-shadow:6px 0 24px rgba(43,58,103,.25)}
+
+  /* abaikan mode "ciut" desktop di HP */
+  body.sidebar-collapsed .sidebar{width:250px;padding:24px 18px}
+  body.sidebar-collapsed .txt{display:revert}
+  body.sidebar-collapsed .brand,
+  body.sidebar-collapsed .menu a{justify-content:flex-start}
+
+  /* latar gelap di belakang laci */
+  body.sidebar-open::after{
+    content:"";position:fixed;inset:0;z-index:55;background:rgba(43,58,103,.45);
+  }
+
+  .main{padding:14px}
+  .page-title{font-size:22px}
+  .date-pill{font-size:11px;padding:6px 10px}
+  .stats{grid-template-columns:1fr 1fr}
+  .panel-head{flex-wrap:wrap;gap:8px}
+  .toolbar{flex-wrap:wrap}
+  .toolbar input{max-width:100%}
+  .table{min-width:520px}          /* tabel digeser ke samping, tidak terpotong */
+  .modal{padding:16px 10px}
+}
+
+@media(max-width:480px){
+  .stats{grid-template-columns:1fr}
+}
