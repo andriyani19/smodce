@@ -14,9 +14,9 @@ class User extends Authenticatable
         'ketua'        => 'Ketua',
         'wakil_ketua'  => 'Wakil Ketua',
         'sekretaris'   => 'Sekretaris',
-        'sekretaris_2' => 'Sekretaris 2',
+        'sekretaris_2' => 'Sekretaris',
         'bendahara'    => 'Bendahara',
-        'bendahara_2'  => 'Bendahara 2',
+        'bendahara_2'  => 'Bendahara',
     ];
 
     public const DASHBOARD_ROUTES = [

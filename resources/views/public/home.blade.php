@@ -8,7 +8,7 @@
     <div class="container hero-grid">
         <div>
             <span class="tag">Komunitas Dance SMAN 1 Ciampea Bogor</span>
-            <h1>Kaki gatel denger musik?</h1>
+            <h1>Bebaskan Ekspresi di Setiap Gerakan</h1>
             <p>Kamu di tempat yang tepat. Kami Smanic Modern Dance, tempat anak SMAN 1 Ciampea Bogor menari bareng.</p>
             <div class="hero-btn">
                 <a href="#kegiatan" class="btn btn-pink">Lihat Kegiatan</a>
